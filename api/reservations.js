@@ -1,4 +1,4 @@
-import { db, reply, body } from './_db.js';
+import { db, reply, body } from '../lib/server-db.js';
 export default async function handler(req,res) {
   if (req.method !== 'POST') return reply(res,405,{error:'Method not allowed'});
   try {
