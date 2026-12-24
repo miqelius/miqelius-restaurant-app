@@ -4,7 +4,7 @@ import { db, reply, body, requireAdmin, setSession, clearSession } from './_db.j
 
 const allowedOrder=['pending','confirmed','preparing','ready','completed','cancelled'];
 const allowedReservation=['pending','confirmed','declined','completed','cancelled'];
-const slugify=value=>String(value||'item').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,48)||'item';
+const slugify=value=>String(value||'').toLowerCase().normalize('NFKD').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,48)||('item-'+crypto.randomUUID().slice(0,8));
 async function issueSession(res,user) {
   const key=new TextEncoder().encode(process.env.ADMIN_JWT_SECRET||'');
   const token=await new SignJWT({email:user.email,role:user.role}).setProtectedHeader({alg:'HS256'}).setSubject(user.id).setIssuedAt().setExpirationTime('8h').sign(key);
