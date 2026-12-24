@@ -10,9 +10,10 @@
       if(!response.ok) return;
       const data=await response.json();
       if(!Array.isArray(data.products)||!data.products.length) return;
+      const previousItems=ITEMS.slice(),previousCart=cart.slice();
       ITEMS=data.products.map(p=>({id:p.id,cat:p.category_id||'other',price:Number(p.price),names:p.names||{},photo:p.image_url||'',description:p.descriptions||{}}));
       prices=ITEMS.map(p=>p.price);
-      cart=ITEMS.map(()=>0);
+      cart=ITEMS.map(p=>{const i=previousItems.findIndex(old=>old.id?old.id===p.id:old.names?.ka===p.names?.ka);return i>=0?Number(previousCart[i])||0:0;});
       try { localStorage.setItem('savane-restaurant-cart-v1',JSON.stringify(cart)); } catch {}
       for(const l of ['ka','ru','en']) {
         if(data.categories?.length) T[l].categories=Object.fromEntries(data.categories.map(c=>[c.id,c.names?.[l]||c.names?.ka||c.id]));
