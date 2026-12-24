@@ -1,6 +1,6 @@
 import bcrypt from 'bcryptjs';
 import { SignJWT } from 'jose';
-import { db, reply, body, requireAdmin, setSession, clearSession } from './_db.js';
+import { db, reply, body, requireAdmin, setSession, clearSession } from '../lib/server-db.js';
 
 const allowedOrder=['pending','confirmed','preparing','ready','completed','cancelled'];
 const allowedReservation=['pending','confirmed','declined','completed','cancelled'];
